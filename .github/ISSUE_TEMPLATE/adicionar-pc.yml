@@ -1,0 +1,24 @@
+name: Adicionar meu PC
+description: Envie os sensores do seu PC para virar um perfil
+title: "PC: "
+labels: [novo-pc]
+body:
+  - type: input
+    id: pc
+    attributes:
+      label: Processador e placa de vídeo
+    validations:
+      required: true
+  - type: textarea
+    id: diagnostico
+    attributes:
+      label: Resultado do diagnóstico
+      description: Rode "MonitorEnergia.exe diagnostico" como administrador e cole tudo aqui.
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: observacoes
+    attributes:
+      label: O que faltou ou veio errado
+      description: Se tiver um medidor de tomada, conte quanto ele marca com o PC parado.

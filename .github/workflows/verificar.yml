@@ -1,0 +1,55 @@
+name: Verificar
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  perfis:
+    name: Nenhum PC removido
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: node ferramentas/validar-pcs.mjs
+      - if: github.event_name == 'pull_request'
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+        run: node ferramentas/validar-pcs.mjs --base "$BASE"
+      - run: node --test "ferramentas/*.test.mjs"
+
+  servidor:
+    name: Servidor e painel
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: node --test "servidor/tests/*.test.mjs"
+      - name: Sobe o contêiner
+        working-directory: servidor
+        run: |
+          docker compose up -d --build
+          for i in $(seq 1 30); do curl -fs http://localhost:8787/health && break; sleep 1; done
+          curl -fs http://localhost:8787/energia | grep -q "Energia do PC"
+
+  executavel:
+    name: Executável do Windows
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: powershell -ExecutionPolicy Bypass -File coletor/test.ps1
+      - run: powershell -ExecutionPolicy Bypass -File coletor/build.ps1
+      - name: Instala, mede e remove
+        shell: powershell
+        run: powershell -ExecutionPolicy Bypass -File ferramentas/testar-instalacao.ps1 -Exe coletor/saida/MonitorEnergia.exe
+      - uses: actions/upload-artifact@v4
+        with:
+          name: MonitorEnergia
+          path: coletor/saida/MonitorEnergia.exe

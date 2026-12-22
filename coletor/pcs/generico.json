@@ -1,0 +1,22 @@
+{
+  "id": "generico",
+  "nome": "Qualquer PC com Windows",
+  "autor": "edevbr",
+  "quando": {},
+  "gpu": "",
+  "sensores": {
+    "cpu_w": ["Package"],
+    "gpu_w": ["Package", "GPU Power", "GPU Core", "GPU Total"],
+    "gpu_uso": ["GPU Core", "D3D 3D"],
+    "gpu_memoria_usada": ["GPU Memory Used", "D3D Dedicated Memory Used"],
+    "gpu_memoria_total": ["GPU Memory Total", "D3D Dedicated Memory Total"],
+    "gpu_temperatura": ["GPU Core", "GPU Hot Spot"],
+    "gpu_ventoinha": ["Fan"]
+  },
+  "base_w": 29,
+  "testado": {
+    "windows": "11",
+    "data": "2026-12-22",
+    "observacoes": "Usado quando nenhum perfil específico combina. A base de 29 W é uma estimativa para placa-mãe, memórias, discos e fonte de um desktop comum."
+  }
+}

@@ -1,0 +1,27 @@
+name: Relatar um problema
+description: Algo não funcionou como deveria
+labels: [bug]
+body:
+  - type: textarea
+    id: problema
+    attributes:
+      label: O que aconteceu e o que você esperava
+    validations:
+      required: true
+  - type: dropdown
+    id: modo
+    attributes:
+      label: Onde o painel roda
+      options: [Neste computador, Em um servidor da rede]
+    validations:
+      required: true
+  - type: textarea
+    id: log
+    attributes:
+      label: Registro
+      description: Final do arquivo C:\ProgramData\MonitorEnergia\logs\service.log. Apague endereços que não queira mostrar.
+      render: text
+  - type: input
+    id: versao
+    attributes:
+      label: Versão do MonitorEnergia e do Windows

@@ -1,0 +1,25 @@
+{
+  "id": "ryzen-7-5800xt-rtx-5060-ti",
+  "nome": "Desktop com Ryzen 7 5800XT e GeForce RTX 5060 Ti",
+  "autor": "edevbr",
+  "quando": {
+    "cpu": "Ryzen 7 5800XT",
+    "gpu": "RTX 5060 Ti"
+  },
+  "gpu": "RTX 5060 Ti",
+  "sensores": {
+    "cpu_w": ["Package"],
+    "gpu_w": ["GPU Package"],
+    "gpu_uso": ["GPU Core"],
+    "gpu_memoria_usada": ["GPU Memory Used"],
+    "gpu_memoria_total": ["GPU Memory Total"],
+    "gpu_temperatura": ["GPU Core"],
+    "gpu_ventoinha": ["GPU Fan"]
+  },
+  "base_w": 29,
+  "testado": {
+    "windows": "11 (26200)",
+    "data": "2026-12-22",
+    "observacoes": "CPU pelo sensor Package com o driver PawnIO. A base de 29 W é estimada, sem medidor de tomada."
+  }
+}

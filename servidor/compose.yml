@@ -1,0 +1,19 @@
+services:
+  monitorenergia:
+    build: .
+    image: monitorenergia:local
+    container_name: monitorenergia
+    restart: unless-stopped
+    ports:
+      - "8787:8787"
+    environment:
+      TZ: ${TZ:-America/Sao_Paulo}
+      INGEST_TOKEN: ${INGEST_TOKEN:-}
+      PUBLIC_URL: ${PUBLIC_URL:-}
+      TARIFF_RSPKWH: ${TARIFF_RSPKWH:-}
+      TARIFF_MODE: ${TARIFF_MODE:-}
+      ICMS_RATE: ${ICMS_RATE:-}
+      BUDGET_MONTH: ${BUDGET_MONTH:-}
+      BASE_W: ${BASE_W:-}
+    volumes:
+      - ./data:/app/data

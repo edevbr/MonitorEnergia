@@ -1,0 +1,9 @@
+coletor/saida/
+servidor/data/
+servidor/backup/
+design/
+.env
+node_modules/
+*.db
+*.db-shm
+*.db-wal

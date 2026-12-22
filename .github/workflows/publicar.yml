@@ -1,0 +1,26 @@
+name: Publicar versão
+on:
+  push:
+    tags: ["v*"]
+permissions:
+  contents: write
+jobs:
+  publicar:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: powershell -ExecutionPolicy Bypass -File coletor/test.ps1
+      - run: powershell -ExecutionPolicy Bypass -File coletor/build.ps1
+      - run: powershell -ExecutionPolicy Bypass -File ferramentas/testar-instalacao.ps1 -Exe coletor/saida/MonitorEnergia.exe
+      - name: Cria a versão
+        shell: powershell
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          $exe = 'coletor/saida/MonitorEnergia.exe'
+          $versao = (Get-Item $exe).VersionInfo.FileVersion
+          if (-not $versao.StartsWith($env:TAG.TrimStart('v'))) { throw "A tag $env:TAG nao bate com a versao $versao do executavel" }
+          $sha = (Get-FileHash $exe -Algorithm SHA256).Hash.ToLower()
+          Set-Content notas.md "SHA-256 do MonitorEnergia.exe: ``$sha``" -Encoding UTF8
+          gh release create $env:TAG $exe --title "MonitorEnergia $($env:TAG.TrimStart('v'))" --notes-file notas.md --generate-notes
