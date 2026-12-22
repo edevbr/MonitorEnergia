@@ -8,7 +8,7 @@ jobs:
   publicar:
     runs-on: windows-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - run: powershell -ExecutionPolicy Bypass -File coletor/test.ps1
       - run: powershell -ExecutionPolicy Bypass -File coletor/build.ps1
       - run: powershell -ExecutionPolicy Bypass -File ferramentas/testar-instalacao.ps1 -Exe coletor/saida/MonitorEnergia.exe
